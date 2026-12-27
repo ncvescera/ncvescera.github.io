@@ -1,0 +1,97 @@
+name: Update and deploy the website
+
+on:
+  push:
+    branches: [main, master]
+  schedule:
+    - cron: "23 5 * * 1" # every Monday at 05:23 UTC
+  workflow_dispatch: # the "Run workflow" button in the Actions tab
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to save the refreshed list of papers
+      pages: read
+    outputs:
+      papers: ${{ steps.papers.outcome }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - run: pip install -r scripts/requirements.txt
+
+      # A push reuses the saved papers if they are less than 6 days old.
+      # If Google Scholar refuses, the site is still built, with the saved papers.
+      - name: Get papers from Google Scholar
+        id: papers
+        continue-on-error: true
+        run: python scripts/fetch_publications.py ${{ github.event_name == 'push' && '--if-older-than 6' || '' }}
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }} # optional, see README
+
+      - name: Save the papers in the repository
+        run: |
+          git add _data/generated/publications.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update papers from Google Scholar"
+          git push || echo "::warning::The new list of papers was not saved in the repository. The next run will try again."
+
+      - name: Get the selected repositories from GitHub
+        run: python scripts/fetch_repositories.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+
+      - id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Build the site
+        run: |
+          echo "url: ${{ steps.pages.outputs.origin }}" > _pages_url.yml
+          bundle exec jekyll build --config _config.yml,_pages_url.yml --baseurl "${{ steps.pages.outputs.base_path }}"
+        env:
+          JEKYLL_ENV: production
+
+      - uses: actions/upload-pages-artifact@v5
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  # Runs after the site is online. Failing here makes GitHub email you.
+  papers-check:
+    needs: [build, deploy]
+    if: needs.build.outputs.papers == 'failure' && github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::The site is online, but its papers could not be updated from Google Scholar. See 'If the papers stop updating' in the README."
+          exit 1
