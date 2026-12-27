@@ -1,0 +1,46 @@
+# ---------------------------------------------------------------
+# YOUR DETAILS: this is the main file to edit.
+# Leave a value empty and it disappears from the site.
+# ---------------------------------------------------------------
+
+title: Nicolò Vescera
+role: PhD student in Artificial Intelligence
+affiliation: 🎓 University of Perugia
+description: PhD student researching machine unlearning with evolutionary multi-objective optimization, with a second line of work on quantum algorithms.
+
+email:
+github_username:   ncvescera
+google_scholar:    https://scholar.google.com/citations?user=oEcg3IYAAAAJ&hl=it # the full address of your profile, e.g. https://scholar.google.com/citations?user=AbCdEfGhIjK
+orcid:             0009-0009-0655-2168 # e.g. 0000-0000-0000-0000
+linkedin:          # full address of your profile
+
+photo:             /assets/profilepic.jpg # e.g. /assets/photo.jpg, after uploading the file to assets/
+
+# Papers page
+author_name:       N Vescera # your name as Google Scholar writes it (e.g. M Rossi), to show it in bold
+show_citations: true
+
+# Home page
+latest_papers: 3   # how many recent papers to show; 0 hides the section
+
+# ---------------------------------------------------------------
+# Technical settings: normally no need to change these.
+# ---------------------------------------------------------------
+lang: en
+permalink: pretty
+markdown: kramdown
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+defaults:
+  - scope: { path: "", type: pages }
+    values: { layout: page }
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - scripts/
+  - vendor/
+  - .venv/
+  - env/

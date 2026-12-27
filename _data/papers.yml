@@ -1,0 +1,13 @@
+# OPTIONAL. Papers are added from Google Scholar automatically, so you never
+# need to list them here. Use this file only to add links to a paper, or to hide
+# an entry that Scholar got wrong. The title must be the same as on the Papers page.
+#
+# Examples (remove the # to use them):
+#
+# - title: "Title of the paper as Google Scholar shows it"
+#   pdf: https://arxiv.org/pdf/0000.00000
+#   doi: 10.1000/xyz123
+#   code: https://github.com/you/repo
+#
+# - title: "An entry that is not mine"
+#   hide: true

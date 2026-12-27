@@ -1,0 +1,38 @@
+{
+  "scholar_id": "oEcg3IYAAAAJ",
+  "fetched": "2026-12-27",
+  "papers": [
+    {
+      "title": "Ansatz optimization using simulated annealing in variational quantum algorithms for the traveling salesman problem",
+      "authors": "F Fagiolo, N Vescera",
+      "venue": "2025 IEEE International Conference on Quantum Artificial Intelligence (QAI …",
+      "year": 2025,
+      "citations": 2,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oEcg3IYAAAAJ&citation_for_view=oEcg3IYAAAAJ:9yKSN-GCB0IC"
+    },
+    {
+      "title": "Sampling type operators versus AI in medical image processing",
+      "authors": "L Rinelli, A Travaglini, N Vescera, G Vinti",
+      "venue": "Discrete and Continuous Dynamical Systems-S 28, 216-242",
+      "year": 2025,
+      "citations": 5,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oEcg3IYAAAAJ&citation_for_view=oEcg3IYAAAAJ:d1gkVwhDpl0C"
+    },
+    {
+      "title": "Freeze and Conquer: Reusable Ansatz for Solving the Traveling Salesman Problem",
+      "authors": "F Fagiolo, N Vescera",
+      "venue": "arXiv preprint arXiv:2508.21730",
+      "year": 2025,
+      "citations": 0,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oEcg3IYAAAAJ&citation_for_view=oEcg3IYAAAAJ:u-x6o8ySG0sC"
+    },
+    {
+      "title": "An approximation-based approach versus an AI one for the study of CT images of abdominal aorta aneurysms",
+      "authors": "L Rinelli, A Travaglini, N Vescera, G Vinti",
+      "venue": "arXiv preprint arXiv:2406.01764",
+      "year": 2024,
+      "citations": 0,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oEcg3IYAAAAJ&citation_for_view=oEcg3IYAAAAJ:u5HHmVD_uO8C"
+    }
+  ]
+}

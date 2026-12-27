@@ -1,0 +1,5 @@
+# News on the Home page, newest first. Delete every entry to hide the section.
+# Text can contain Markdown, such as [a link](https://example.com).
+
+# - date: Month Year
+#   text: Placeholder news item. Edit it in `_data/news.yml`.

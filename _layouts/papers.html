@@ -1,0 +1,32 @@
+---
+layout: default
+---
+{% assign generated = site.data.generated.publications %}
+{% include visible_papers.html %}
+<h1>{{ page.title }}</h1>
+{% assign intro = content | strip %}{% if intro != "" %}<div class="prose">{{ content }}</div>{% endif %}
+
+{% if visible.size > 0 %}
+<p class="source">
+  {{ visible.size }} {% if visible.size == 1 %}paper{% else %}papers{% endif %},
+  updated from <a href="{{ site.google_scholar }}">Google Scholar</a>
+  on {{ generated.fetched | date: "%-d %B %Y" }}.
+</p>
+
+{% assign years = visible | group_by: "year" %}
+{% for year in years %}
+<section class="year">
+  <h2>{% if year.name == "" %}Undated{% else %}{{ year.name }}{% endif %}</h2>
+  <ul class="papers">
+    {% for paper in year.items %}
+    {% include paper.html paper=paper %}
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+
+{% elsif site.google_scholar %}
+<p>See the full list on my <a href="{{ site.google_scholar }}">Google Scholar profile</a>.</p>
+{% else %}
+<p>To fill this page, add the address of your Google Scholar profile to <code>_config.yml</code>.</p>
+{% endif %}

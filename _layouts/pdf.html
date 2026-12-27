@@ -1,0 +1,25 @@
+---
+layout: default
+---
+{% comment %}
+  Shows the PDF named in the page's front matter ("pdf: /assets/cv.pdf").
+  Phones cannot show a PDF inside a page, so they get only the link.
+{% endcomment %}
+<style>
+  .pdf-viewer { display: none; }
+  @media (min-width: 52.01rem) {
+    /* The viewer fills the page from the side panel to the right edge. */
+    main { --side: clamp(1.5rem, 6vw, 6rem); max-width: none; padding: 3.5rem 0 0 var(--side); }
+    .pdf-viewer { display: block; width: calc(100% + var(--side)); height: 100vh; margin-left: calc(-1 * var(--side)); }
+  }
+</style>
+{% assign file = site.static_files | where: "path", page.pdf | first %}
+<h1>{{ page.title }}</h1>
+{% if file %}
+<p><a href="{{ file.path | relative_url }}" download>Download as PDF</a></p>
+<object class="pdf-viewer" data="{{ file.path | relative_url }}#navpanes=0&view=FitH" type="application/pdf" aria-label="{{ page.title | escape }} as a PDF">
+  <p>Your browser cannot show the PDF here. Use the download link instead.</p>
+</object>
+{% else %}
+<p>The PDF is not available at the moment.</p>
+{% endif %}

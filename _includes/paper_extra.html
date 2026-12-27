@@ -1,0 +1,9 @@
+{% comment %}
+  Sets "extra": the entry of _data/papers.yml with this title, ignoring upper and lower case.
+{% endcomment %}
+{% assign extra = nil %}
+{% assign wanted = include.title | downcase | strip %}
+{% for entry in site.data.papers %}
+  {% assign candidate_title = entry.title | downcase | strip %}
+  {% if candidate_title == wanted %}{% assign extra = entry %}{% break %}{% endif %}
+{% endfor %}

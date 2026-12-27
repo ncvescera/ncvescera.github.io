@@ -1,0 +1,34 @@
+---
+layout: default
+---
+<h1 class="statement">{{ page.heading | default: site.title }}</h1>
+<div class="prose">
+{{ content }}
+</div>
+
+{% if site.data.news.size > 0 %}
+<section class="home-section">
+  <h2>News</h2>
+  <dl class="news">
+    {% for item in site.data.news %}
+    <div>
+      <dt>{{ item.date }}</dt>
+      <dd>{{ item.text | markdownify }}</dd>
+    </div>
+    {% endfor %}
+  </dl>
+</section>
+{% endif %}
+
+{% include visible_papers.html %}
+{% if visible.size > 0 and site.latest_papers > 0 %}
+<section class="home-section">
+  <h2>Latest papers</h2>
+  <ul class="papers">
+    {% for paper in visible limit: site.latest_papers %}
+    {% include paper.html paper=paper show_year=true %}
+    {% endfor %}
+  </ul>
+  <p><a href="{{ '/papers/' | relative_url }}">All papers</a></p>
+</section>
+{% endif %}

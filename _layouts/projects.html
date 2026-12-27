@@ -1,0 +1,24 @@
+---
+layout: default
+---
+<h1>{{ page.title }}</h1>
+{% assign intro = content | strip %}{% if intro != "" %}<div class="prose">{{ content }}</div>{% endif %}
+
+{% assign fetched = site.data.generated.repositories %}
+{% if site.data.projects.size > 0 %}
+<ul class="projects">
+  {% for project in site.data.projects %}
+    {% assign repo = fetched | where: "repo", project.repo | first %}
+    {% if repo %}{% include project.html project=project repo=repo %}{% endif %}
+  {% endfor %}
+</ul>
+{% unless fetched %}
+<p>Run <code>python scripts/fetch_repositories.py</code> to load the repositories into this local preview.</p>
+{% endunless %}
+{% else %}
+<p>To fill this page, list your repositories in <code>_data/projects.yml</code>.</p>
+{% endif %}
+
+{% if site.github_username %}
+<p>More on my <a href="https://github.com/{{ site.github_username }}?tab=repositories">GitHub profile</a>.</p>
+{% endif %}

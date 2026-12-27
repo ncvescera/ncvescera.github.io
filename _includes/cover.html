@@ -1,0 +1,25 @@
+<header class="cover">
+  <div class="cover-title">
+    {% if site.photo %}<img src="{{ site.photo | relative_url }}" alt="Portrait of {{ site.title | escape }}" width="120" height="120">{% endif %}
+    <a class="cover-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <p>{{ site.role }}{% if site.affiliation %}<br>{{ site.affiliation }}{% endif %}</p>
+  </div>
+
+  {% comment %} Any page with a nav_order in its front matter appears here. {% endcomment %}
+  {% assign menu = site.pages | where_exp: "p", "p.nav_order" | sort: "nav_order" %}
+  <nav aria-label="Main">
+    <ul>
+      {% for item in menu %}
+      <li><a href="{{ item.url | relative_url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.nav_label | default: item.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+
+  <ul class="cover-links">
+    {% if site.email %}<li><a href="mailto:{{ site.email }}">Email</a></li>{% endif %}
+    {% if site.google_scholar %}<li><a href="{{ site.google_scholar }}">Google Scholar</a></li>{% endif %}
+    {% if site.github_username %}<li><a href="https://github.com/{{ site.github_username }}">GitHub</a></li>{% endif %}
+    {% if site.orcid %}<li><a href="https://orcid.org/{{ site.orcid }}">ORCID</a></li>{% endif %}
+    {% if site.linkedin %}<li><a href="{{ site.linkedin }}">LinkedIn</a></li>{% endif %}
+  </ul>
+</header>

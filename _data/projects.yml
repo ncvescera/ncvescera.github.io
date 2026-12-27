@@ -1,0 +1,50 @@
+# Repositories shown on the Projects page, in this order.
+#
+# Only "repo" is required. The description, language, stars, topics and last
+# update come from GitHub each time the site is built.
+#
+# Examples (remove the # to use them):
+#
+#
+
+- repo: UniPG-KitLab/Ansatz-Optimization-with-SA-in-VQA-for-TSP
+  title: Ansatz Optimization using Simulated Annealing in Variational Quantum Algorithms for the TSP
+  description: In this paper we present a Variational Quantum Algorithm (VQA) for solving the Traveling Salesman Problem (TSP) that requires only O(nlogn) qubits and an ansatz whose topology evolves via Simulated Annealing (SA). Instead of fixing the circuit in advance, the optimizer dynamically adds, removes, or rearranges rotation gates and entanglement gates to balance exploration and exploitation. On synthetic instances with 5-7 cities (7-13 qubits, 21-39 parameters), the algorithm identifies the optimal tour in almost all its runs within a few hundred iterations, demonstrating that co-optimization of encoding and circuit structure can efficiently address combinatorial problems.
+
+- repo: UniPG-KitLab/Freeze-and-Conquer
+  title: "Freeze and Conquer: Reusable Ansatz for Solving the Traveling Salesman Problem"
+  description: "In this paper we present a variational algorithm for the Traveling Salesman Problem (TSP) that combines (i) a compact encoding of permutations, which reduces the qubit requirement too, (ii) an optimize-freeze-reuse strategy: where the circuit topology ('Ansatz') is first optimized on a training instance by Simulated Annealing (SA), then 'frozen' and re-used on novel instances, limited to a rapid re-optimization of only the circuit parameters. This pipeline eliminates costly structural research in testing, making the procedure immediately implementable on NISQ hardware. On a set of 40 randomly generated symmetric instances that span 4 - 7 cities, the resulting Ansatz achieves an average optimal trip sampling probability of 100% for 4 city cases, 90% for 5 city cases and 80% for 6 city cases. With 7 cities the success rate drops markedly to an average of ∼ 20%, revealing the onset of scalability limitations of the proposed method. The results show robust generalization ability for moderate problem sizes and indicate how freezing the Ansatz can dramatically reduce time-to-solution without degrading solution quality. The paper also discusses scalability limitations, the impact of warm-start initialization of parameters, and prospects for extension to more complex problems, such as Vehicle Routing and Job-Shop Scheduling."
+
+- repo: A-Deep-Learning-approach-for-Time-Series-Imputation-on-Photovoltaic-data
+  title: A Deep Learning approach for Time Series Imputation on Photovoltaic data
+  description: "The growing need for the adoption of tools capable of generating clean energy from
+renewable and sustainable sources has led to extensive generation and collection of
+energy production data, especially from photovoltaic panels installed worldwide.
+However, these data often have gaps and deficiencies due to various factors such
+as temporary failures, adverse weather conditions, or malfunctions of sensors and
+data collection instruments. Accurate imputation of these gaps is crucial to ensure
+the reliability of analyses and predictions based on this data. This thesis aims
+to address the problem of imputing time series data from photovoltaic panels
+using advanced deep learning techniques. In particular, three deep learning models
+based on Multi-Layer Perceptron (MLP), Recurrent Neural Networks (RNN) and
+Transformers are proposed to capture the complex temporal relationships between
+the total energy produced (target feature) and various components of the system.
+The models were trained on a dataset consisting of real data from a photovoltaic
+system with a power capacity of approximately 1M W ."
+  links:
+    - label: Paper
+      url: https://github.com/ncvescera/A-Deep-Learning-approach-for-Time-Series-Imputation-on-Photovoltaic-data/blob/b989d650120ee1bdf48484d0188e63ee882c74d3/A-Deep-Learning-approach-for-Time-Series-Imputation-on-Photovoltaic-data.pdf
+
+- repo: Tesi-AdvMLvsADS
+  title: Adversarial Machine Learning Attacks vs Android Malware Detection Systems
+  description: "In questo documento andremo ad analizzare vari esempi, presenti in letteratura, di attacchi effettuati a sistemi di Malware Detection per Android tramite tecniche di Adversarial Machine Learning. Vedremo le principali metodologie per l’individuazione di Malware (Malware Detection System), sia quelle tradizionali che quelle baste su Machine Learning, evidenziandone i punti di forza e le debolezze. Esamineremo il concetto di Adversarial Machine Learning con le tipologie di attacco più comuni. Introdurremo il concetto di codice Malevolo (Malware) con alcuni cenni di storia, le varie forme che pu`o assumere ed alcune delle principali tecniche per la sua generazione. Parleremo anche del sistema operativo Android descrivendone l’architettura con i vari liv- elli che la compongono, la storia con le varie caratteristiche che lo hanno reso celebre e i suoi software principali: le App."
+  links:
+    - label: Paper
+      url: https://github.com/ncvescera/Tesi-AdvMLvsADS/blob/902b71d01dbd16ea2acdcea2c4a312aef03c9ee6/tesi.pdf
+
+- repo: KeepReading
+
+- repo: Illusioni-di-Intelligenza-e-Comportamenti-emergenti
+  title: Illusioni di Intelligenza e Comportamenti emergenti
+  description: I Large Language Models (LLM) stanno rivoluzionando l’IA, ma possiamo davvero definirli intelligenti? In questa presentazione esploreremo il concetto di intelligenza, dal Test di Turing al dibattito sugli LLM come Stochastic Parrots (Pappagalli Stocastici). Analizzeremo il fenomeno delle allucinazioni, che ne mette in dubbio l’affidabilità, e i sorprendenti comportamenti emergenti. Un viaggio tra scienza e filosofia per capire il futuro della tecnologia e il vero significato dell’intelligenza.
+

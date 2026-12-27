@@ -1,0 +1,8 @@
+{% comment %}
+  Sets "visible": the papers from Google Scholar, minus those hidden in _data/papers.yml.
+{% endcomment %}
+{% assign visible = "" | split: "" %}
+{% for candidate in site.data.generated.publications.papers %}
+  {% include paper_extra.html title=candidate.title %}
+  {% unless extra.hide %}{% assign visible = visible | push: candidate %}{% endunless %}
+{% endfor %}

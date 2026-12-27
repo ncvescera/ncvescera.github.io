@@ -1,0 +1,19 @@
+{% assign project = include.project %}
+{% assign repo = include.repo %}
+{% assign description = project.description | default: repo.description %}
+<li class="project">
+  <h2><a href="{{ repo.url | escape }}">{{ project.title | default: repo.name | escape }}</a></h2>
+  {% if description %}<p>{{ description | escape }}</p>{% endif %}
+  {% if repo.topics.size > 0 %}
+  <ul class="topics">
+    {% for topic in repo.topics limit: 6 %}<li>{{ topic | escape }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  <ul class="meta">
+    {% if repo.homepage %}<li><a href="{{ repo.homepage | escape }}">Website</a></li>{% endif %}
+    {% for link in project.links %}<li><a href="{{ link.url | escape }}">{{ link.label | escape }}</a></li>{% endfor %}
+    {% if repo.language %}<li>{{ repo.language | escape }}</li>{% endif %}
+    {% if repo.stars > 0 %}<li>{{ repo.stars }} {% if repo.stars == 1 %}star{% else %}stars{% endif %}</li>{% endif %}
+    {% if repo.archived %}<li>Archived</li>{% elsif repo.pushed_at %}<li>Updated {{ repo.pushed_at | date: "%B %Y" }}</li>{% endif %}
+  </ul>
+</li>

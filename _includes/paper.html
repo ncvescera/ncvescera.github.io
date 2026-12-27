@@ -1,0 +1,23 @@
+{% assign paper = include.paper %}
+{% include paper_extra.html title=paper.title %}
+{% assign authors = paper.authors | escape %}
+{% if site.author_name %}
+  {% assign me = site.author_name | escape %}
+  {% assign me_bold = me | prepend: "<strong>" | append: "</strong>" %}
+  {% assign authors = authors | replace: me, me_bold %}
+{% endif %}
+<li class="paper">
+  <h3><a href="{{ paper.url | escape }}">{{ paper.title | escape }}</a></h3>
+  <p class="authors">{{ authors }}</p>
+  {% if paper.venue != "" or include.show_year %}
+  <p class="venue"><cite>{{ paper.venue | escape }}</cite>{% if include.show_year and paper.year %}{% if paper.venue != "" %}, {% endif %}{{ paper.year }}{% endif %}</p>
+  {% endif %}
+  {% if extra.pdf or extra.doi or extra.code or site.show_citations and paper.citations > 0 %}
+  <ul class="meta">
+    {% if extra.pdf %}<li><a href="{{ extra.pdf | escape }}">PDF</a></li>{% endif %}
+    {% if extra.doi %}<li><a href="https://doi.org/{{ extra.doi | remove: 'https://doi.org/' | escape }}">DOI</a></li>{% endif %}
+    {% if extra.code %}<li><a href="{{ extra.code | escape }}">Code</a></li>{% endif %}
+    {% if site.show_citations and paper.citations > 0 %}<li>Cited by {{ paper.citations }}</li>{% endif %}
+  </ul>
+  {% endif %}
+</li>
